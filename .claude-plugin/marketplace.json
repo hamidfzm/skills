@@ -6,9 +6,9 @@
   "description": "Agent skills for verified, trustworthy AI-assisted work.",
   "plugins": [
     {
-      "name": "trust-issues",
-      "source": "./plugins/trust-issues",
-      "description": "Nothing is done until it is proven: receipts up front, a fresh reviewer, a human at one-way doors, and repeated mistakes turned into checks."
+      "name": "hamidfzm",
+      "source": "./plugins/hamidfzm",
+      "description": "Agent skills by hamidfzm. trust-issues: nothing is done until it is proven."
     }
   ]
 }
