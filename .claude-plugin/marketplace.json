@@ -1,0 +1,14 @@
+{
+  "name": "hamidfzm",
+  "owner": {
+    "name": "hamidfzm"
+  },
+  "description": "Agent skills for verified, trustworthy AI-assisted work.",
+  "plugins": [
+    {
+      "name": "trust-issues",
+      "source": "./plugins/trust-issues",
+      "description": "Nothing is done until it is proven: receipts up front, a fresh reviewer, a human at one-way doors, and repeated mistakes turned into checks."
+    }
+  ]
+}
