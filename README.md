@@ -4,6 +4,8 @@ Agent skills, packaged as a plugin marketplace.
 
 ## Install
 
+Installed `trust-issues@hamidfzm` before? Remove it and the old marketplace first, then run the two commands below: `/plugin uninstall trust-issues@hamidfzm` and `/plugin marketplace remove hamidfzm`.
+
 ```
 /plugin marketplace add hamidfzm/skills
 /plugin install hamidfzm@skills
@@ -12,8 +14,6 @@ Agent skills, packaged as a plugin marketplace.
 That installs every skill below. Run one by name (`/trust-issues`) or with the plugin prefix (`/hamidfzm:trust-issues`); the agent also loads each skill on its own when its description matches the task.
 
 Each skill is a plain `SKILL.md` in the open Agent Skills format, so for other agents you can copy `plugins/hamidfzm/skills/<name>/` into that agent's skills folder.
-
-Installed `trust-issues@hamidfzm` before? Remove it and the old marketplace first: `/plugin uninstall trust-issues@hamidfzm`, then `/plugin marketplace remove hamidfzm`.
 
 ## Skills
 

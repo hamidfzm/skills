@@ -3,7 +3,7 @@
   "owner": {
     "name": "hamidfzm"
   },
-  "description": "Agent skills for verified, trustworthy AI-assisted work.",
+  "description": "Agent skills by hamidfzm, in one plugin.",
   "plugins": [
     {
       "name": "hamidfzm",
