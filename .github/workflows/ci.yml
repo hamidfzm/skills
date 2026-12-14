@@ -1,0 +1,67 @@
+name: CI
+
+on:
+  pull_request:
+    types: [opened, edited, reopened, synchronize]
+  push:
+    branches: [main]
+
+permissions:
+  contents: read
+
+concurrency:
+  group: ci-${{ github.event.pull_request.number || github.ref }}
+  cancel-in-progress: true
+
+jobs:
+  pr-title:
+    name: PR title (conventional commits)
+    if: github.event_name == 'pull_request'
+    runs-on: ubuntu-24.04
+    steps:
+      - name: Validate PR title
+        env:
+          TITLE: ${{ github.event.pull_request.title }}
+        run: |
+          if echo "$TITLE" | grep -qE '^(feat|fix|docs|style|refactor|perf|test|chore|ci|build|revert)(\([^)]+\))?(!)?: .+'; then
+            echo "OK: $TITLE"
+          else
+            echo "::error::PR title must follow Conventional Commits (e.g. feat: add a skill, fix(trust-issues): description). See https://www.conventionalcommits.org/"
+            exit 1
+          fi
+
+  validate:
+    name: Validate marketplace
+    runs-on: ubuntu-24.04
+    env:
+      # shortcut: pinned by hand, Dependabot cannot see npx versions; bump when the plugin format changes.
+      CLI: "@anthropic-ai/claude-code@2.1.346"
+    steps:
+      - uses: actions/checkout@d23441a48e516b6c34aea4fa41551a30e30af803 # v6.1.0
+        with:
+          fetch-depth: 0
+          persist-credentials: false
+
+      - name: Validate the marketplace and every plugin
+        run: |
+          npx -y "$CLI" plugin validate .
+          for dir in plugins/*/; do npx -y "$CLI" plugin validate "$dir"; done
+
+      # Installed plugins are cached by version, so a change without a bump never reaches users.
+      - name: Changed plugins bump their version
+        if: github.event_name == 'pull_request'
+        env:
+          BASE: ${{ github.event.pull_request.base.sha }}
+        run: |
+          status=0
+          for name in $(git diff --name-only "$BASE"...HEAD -- plugins/ | cut -d/ -f2 | sort -u); do
+            manifest="plugins/$name/.claude-plugin/plugin.json"
+            [ -f "$manifest" ] || continue
+            old=$(git show "$BASE:$manifest" 2>/dev/null | jq -r .version)
+            new=$(jq -r .version "$manifest")
+            if [ "$old" = "$new" ]; then
+              echo "::error file=$manifest::plugins/$name changed but its version is still $new; bump it to release the change"
+              status=1
+            fi
+          done
+          exit $status

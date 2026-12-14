@@ -19,6 +19,10 @@ Each skill is a plain `SKILL.md` in the open Agent Skills format, so for other a
 
 Background for trust-issues: [the blog post it is based on](https://blog.hamidfzm.com/2026/12/09/AI-Verification-Rules.html) (Persian).
 
+## Releases
+
+Each plugin is released on its own, tagged `<name>--v<version>`. Bumping `version` in a plugin's `plugin.json` and merging releases it. PR titles follow [Conventional Commits](https://www.conventionalcommits.org/) and become the squash commit.
+
 ## License
 
 [MIT](LICENSE)
