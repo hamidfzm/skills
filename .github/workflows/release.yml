@@ -1,0 +1,50 @@
+name: Release
+
+# Each plugin is released on its own. When main gets a plugin.json with a
+# version that has no tag yet, this tags <name>--v<version> (the format
+# `claude plugin tag` uses) and publishes a GitHub release whose notes list
+# the PRs merged since that plugin's previous tag, grouped by
+# .github/release.yml.
+
+on:
+  push:
+    branches: [main]
+    paths:
+      - "plugins/*/.claude-plugin/plugin.json"
+      - ".github/workflows/release.yml"
+  workflow_dispatch:
+
+permissions: {}
+
+concurrency:
+  group: release
+  cancel-in-progress: false
+
+jobs:
+  release:
+    runs-on: ubuntu-24.04
+    permissions:
+      contents: write
+    steps:
+      - uses: actions/checkout@d23441a48e516b6c34aea4fa41551a30e30af803 # v6.1.0
+        with:
+          fetch-depth: 0
+          persist-credentials: false
+
+      # shortcut: notes cover every PR since this plugin's last tag, other plugins' included; filter by path once several plugins release often.
+      - name: Release new plugin versions
+        env:
+          GH_TOKEN: ${{ github.token }}
+        run: |
+          for manifest in plugins/*/.claude-plugin/plugin.json; do
+            name=$(jq -r .name "$manifest")
+            version=$(jq -r .version "$manifest")
+            tag="$name--v$version"
+            if git rev-parse -q --verify "refs/tags/$tag" >/dev/null; then
+              echo "$tag already released"
+              continue
+            fi
+            prev=$(git tag -l "$name--v*" --sort=-v:refname | head -1)
+            gh release create "$tag" -R "$GITHUB_REPOSITORY" --target "$GITHUB_SHA" \
+              --title "$name v$version" --generate-notes ${prev:+--notes-start-tag "$prev"}
+          done
