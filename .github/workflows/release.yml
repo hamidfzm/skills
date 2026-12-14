@@ -1,10 +1,9 @@
 name: Release
 
-# Each plugin is released on its own. When main gets a plugin.json with a
-# version that has no tag yet, this tags <name>--v<version> (the format
-# `claude plugin tag` uses) and publishes a GitHub release whose notes list
-# the PRs merged since that plugin's previous tag, grouped by
-# .github/release.yml.
+# When main gets a plugin.json with a version that has no tag yet, this
+# tags <name>--v<version> (the format `claude plugin tag` uses) and
+# publishes a GitHub release whose notes list the PRs merged since that
+# plugin's previous tag, grouped by .github/release.yml.
 
 on:
   push:
