@@ -2,7 +2,7 @@ changelog:
   categories:
     # First, because a reader who upgrades without noticing it is the one this
     # section exists for. GitHub groups by label only; the PR labeler adds
-    # `breaking` when the title carries a `!` (`feat(trust-issues)!:`).
+    # `breaking` when the title carries a `!` (`feat(api)!:`).
     - title: "💥 Breaking Changes"
       labels:
         - breaking

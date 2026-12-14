@@ -1,5 +1,5 @@
 {
-  "name": "hamidfzm",
+  "name": "skills",
   "owner": {
     "name": "hamidfzm"
   },
@@ -8,7 +8,7 @@
     {
       "name": "hamidfzm",
       "source": "./plugins/hamidfzm",
-      "description": "Agent skills by hamidfzm. trust-issues: nothing is done until it is proven."
+      "description": "Agent skills by hamidfzm."
     }
   ]
 }
